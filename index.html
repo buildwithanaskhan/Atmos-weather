@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Atmos — live weather with a time machine that compares today with the same date in past years." />
+  <title>Atmos — weather time machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app is-loading">
+    <header class="topbar">
+      <div class="logo">
+        <span class="logo__dot" aria-hidden="true"></span>
+        <span class="logo__text">Atmos</span>
+      </div>
+
+      <div class="controls">
+        <div class="search">
+          <input id="searchInput" class="search__input" type="text"
+                 placeholder="Search city…" value="Karachi, Pakistan"
+                 autocomplete="off" aria-label="Search for a city" />
+          <ul id="suggestions" class="suggestions" hidden></ul>
+        </div>
+
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button class="unit-toggle__btn is-active" data-unit="C" type="button" aria-pressed="true">°C</button>
+          <button class="unit-toggle__btn" data-unit="F" type="button" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="status" class="status" role="status" hidden>
+      <span id="statusText"></span>
+      <button id="retryBtn" class="status__retry" type="button" hidden>Retry</button>
+    </div>
+
+    <main class="main">
+      <section class="current" aria-label="Current weather">
+        <p id="date" class="current__date">&nbsp;</p>
+        <h1 id="city" class="current__city">Karachi</h1>
+
+        <div class="current__reading">
+          <div id="temp" class="current__temp">--°</div>
+          <div class="current__summary">
+            <p id="condition" class="current__condition">Loading…</p>
+            <p id="feels" class="current__feels">&nbsp;</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="stat__label">Humidity</span><span id="humidity" class="stat__value">--</span></div>
+          <div class="stat"><span class="stat__label">Wind</span><span id="wind" class="stat__value">--</span></div>
+          <div class="stat"><span class="stat__label">UV index</span><span id="uv" class="stat__value">--</span></div>
+          <div class="stat"><span class="stat__label">Sunset</span><span id="sunset" class="stat__value">--:--</span></div>
+        </div>
+      </section>
+
+      <aside class="time-machine" aria-label="Time machine">
+        <p class="time-machine__eyebrow">Time machine</p>
+        <h2 id="tmTitle" class="time-machine__title">Through the years</h2>
+        <ul id="tmRows" class="tm-rows"></ul>
+        <p id="tmInsight" class="time-machine__insight">Loading history…</p>
+        <p class="time-machine__source">Real archive data · same date and hour · tap a year to compare</p>
+      </aside>
+    </main>
+
+    <section class="forecast" aria-label="7-day forecast">
+      <h2 class="forecast__title">7-day forecast</h2>
+      <div id="forecastList" class="forecast__list"></div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer__credit">Designed &amp; developed by <strong>Anas Khan</strong></p>
+      <p class="footer__data">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
